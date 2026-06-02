@@ -1,17 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flipkart Style Store</title>
+<title>MAK VIO BOJAR</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 <style>
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family:Arial, sans-serif;
+    font-family:Arial,sans-serif;
 }
+
 body{
     background:#f1f3f6;
 }
@@ -23,144 +26,181 @@ body{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:10px 40px;
+    padding:12px 40px;
     position:sticky;
     top:0;
     z-index:1000;
 }
+
 .logo{
     font-size:28px;
     font-weight:bold;
 }
+
 .logo span{
     color:yellow;
 }
+
 .search-box{
     flex:1;
     margin:0 30px;
     display:flex;
 }
+
 .search-box input{
     width:100%;
     padding:12px;
     border:none;
-    border-radius:3px 0 0 3px;
+    outline:none;
 }
+
 .search-box button{
-    width:50px;
+    width:55px;
     border:none;
     background:white;
     color:#2874f0;
     font-size:18px;
-    border-radius:0 3px 3px 0;
 }
+
 .nav-links{
     display:flex;
     gap:25px;
-    font-size:18px;
-}
-.nav-links div{
-    cursor:pointer;
+    font-size:17px;
 }
 
-/* Category */
+/* Categories */
 .categories{
     background:white;
+    margin:10px;
+    padding:15px;
+    border-radius:10px;
     display:flex;
     justify-content:space-around;
-    padding:15px;
-    margin:10px;
-    border-radius:10px;
     flex-wrap:wrap;
 }
+
 .cat{
     text-align:center;
     cursor:pointer;
+    transition:0.3s;
 }
+
+.cat:hover{
+    transform:scale(1.05);
+}
+
 .cat img{
-    width:70px;
-    height:70px;
-    object-fit:cover;
+    width:75px;
+    height:75px;
     border-radius:50%;
+    object-fit:cover;
 }
+
 .cat p{
     margin-top:8px;
-    font-size:14px;
     font-weight:bold;
 }
 
 /* Banner */
 .banner{
     margin:10px;
-    overflow:hidden;
-    border-radius:10px;
 }
+
 .banner img{
     width:100%;
-    height:350px;
+    border-radius:10px;
+    height:320px;
     object-fit:cover;
 }
 
-/* Products */
+/* Section */
 .section{
-    margin:15px 10px;
+    margin:20px 10px;
 }
+
 .section-title{
-    font-size:24px;
+    font-size:25px;
     margin-bottom:15px;
 }
+
+/* Product Grid */
 .products{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
     gap:20px;
 }
+
 .card{
     background:white;
-    border-radius:10px;
     padding:15px;
+    border-radius:10px;
     transition:0.3s;
 }
+
 .card:hover{
     transform:translateY(-5px);
-    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
 }
+
 .card img{
     width:100%;
     height:220px;
     object-fit:contain;
 }
+
 .card h3{
     margin:10px 0;
-    font-size:18px;
 }
+
 .price{
     color:green;
-    font-weight:bold;
     font-size:20px;
+    font-weight:bold;
 }
+
 .old-price{
-    color:gray;
     text-decoration:line-through;
+    color:gray;
     margin-left:10px;
 }
+
 .offer{
     color:#388e3c;
     font-weight:bold;
-    margin-top:8px;
+    margin-top:5px;
 }
+
 .btn{
     margin-top:12px;
     width:100%;
     padding:10px;
-    background:#ff9f00;
     border:none;
+    background:#ff9f00;
     color:white;
     border-radius:5px;
     cursor:pointer;
     font-size:16px;
 }
+
 .btn:hover{
     background:#fb8c00;
+}
+
+/* Mobile Page */
+#mobilePage{
+    display:none;
+}
+
+/* Back Button */
+.back-btn{
+    background:#2874f0;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:5px;
+    margin-bottom:15px;
+    cursor:pointer;
+    font-size:16px;
 }
 
 /* Footer */
@@ -170,174 +210,231 @@ body{
     padding:40px;
     margin-top:40px;
 }
+
 .footer-grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
     gap:20px;
 }
-.footer h4{
-    margin-bottom:15px;
-}
+
 .footer p{
-    margin:8px 0;
+    margin-top:8px;
     color:#ddd;
 }
 
-/* Mobile */
+/* Mobile Responsive */
 @media(max-width:768px){
+
     .navbar{
         flex-direction:column;
         gap:10px;
         padding:15px;
     }
+
     .search-box{
-        margin:0;
         width:100%;
+        margin:0;
     }
+
     .banner img{
-        height:200px;
+        height:180px;
     }
 }
 </style>
 </head>
+
 <body>
 
-<!-- Navbar -->
+<!-- NAVBAR -->
 <div class="navbar">
-    <div class="logo">MAK VIO <span>BOJAR</span></div>
+
+    <div class="logo">
+        MAK VIO <span>BOJAR</span>
+    </div>
 
     <div class="search-box">
-        <input type="text" placeholder="Search for products, brands and more">
+        <input type="text" placeholder="Search for products">
         <button><i class="fa fa-search"></i></button>
     </div>
 
     <div class="nav-links">
         <div>Login</div>
         <div>Cart</div>
-        <div>Become a Seller</div>
+        <div>Orders</div>
     </div>
+
 </div>
 
-<!-- Categories -->
-<div class="categories">
-    <div class="cat">
-        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=400&auto=format&fit=crop">
-        <p>Mobiles</p>
+<!-- HOME PAGE -->
+<div id="homePage">
+
+    <!-- Categories -->
+    <div class="categories">
+
+        <div class="cat" onclick="openMobiles()">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=400&auto=format&fit=crop">
+            <p>Mobiles</p>
+        </div>
+
+        <div class="cat">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=400&auto=format&fit=crop">
+            <p>Electronics</p>
+        </div>
+
+        <div class="cat">
+            <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=400&auto=format&fit=crop">
+            <p>Fashion</p>
+        </div>
+
+        <div class="cat">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=400&auto=format&fit=crop">
+            <p>Furniture</p>
+        </div>
+
     </div>
 
-    <div class="cat">
-        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=400&auto=format&fit=crop">
-        <p>Electronics</p>
+    <!-- Banner -->
+    <div class="banner">
+        <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?q=80&w=1200&auto=format&fit=crop">
     </div>
 
-    <div class="cat">
-        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=400&auto=format&fit=crop">
-        <p>Fashion</p>
+    <!-- Best Deals -->
+    <div class="section">
+        <div class="section-title">Best Deals</div>
+
+        <div class="products">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=500&auto=format&fit=crop">
+                <h3>Nike Shoes</h3>
+                <div>
+                    <span class="price">₹2,499</span>
+                    <span class="old-price">₹4,999</span>
+                </div>
+                <div class="offer">50% OFF</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1517336714739-489689fd1ca8?q=80&w=500&auto=format&fit=crop">
+                <h3>Laptop</h3>
+                <div>
+                    <span class="price">₹54,999</span>
+                    <span class="old-price">₹65,999</span>
+                </div>
+                <div class="offer">20% OFF</div>
+                <button class="btn">Add to Cart</button>
+            </div>
+
+        </div>
     </div>
 
-    <div class="cat">
-        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=400&auto=format&fit=crop">
-        <p>Furniture</p>
-    </div>
-
-    <div class="cat">
-        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=400&auto=format&fit=crop">
-        <p>Beauty</p>
-    </div>
 </div>
 
-<!-- Banner -->
-<div class="banner">
-    <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?q=80&w=1200&auto=format&fit=crop">
-</div>
+<!-- MOBILE PAGE -->
+<div id="mobilePage" class="section">
 
-<!-- Products -->
-<div class="section">
-    <div class="section-title">Best Deals</div>
+    <button class="back-btn" onclick="goBack()">
+        ← Back
+    </button>
+
+    <div class="section-title">Mobile Collection</div>
 
     <div class="products">
 
         <div class="card">
-            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=500&auto=format&fit=crop">
-            <h3>Nike Shoes</h3>
+            <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?q=80&w=500&auto=format&fit=crop">
+            <h3>iPhone 15 Pro</h3>
             <div>
-                <span class="price">₹2,499</span>
-                <span class="old-price">₹4,999</span>
+                <span class="price">₹1,29,999</span>
+                <span class="old-price">₹1,39,999</span>
             </div>
-            <div class="offer">50% OFF</div>
-            <button class="btn">Add to Cart</button>
+            <div class="offer">Special Offer</div>
+            <button class="btn">Buy Now</button>
         </div>
 
         <div class="card">
-            <img src="https://images.unsplash.com/photo-1517336714739-489689fd1ca8?q=80&w=500&auto=format&fit=crop">
-            <h3>Laptop</h3>
+            <img src="https://images.unsplash.com/photo-1510557880182-3f8f1d4b0d53?q=80&w=500&auto=format&fit=crop">
+            <h3>Samsung Galaxy</h3>
             <div>
-                <span class="price">₹54,999</span>
-                <span class="old-price">₹65,999</span>
+                <span class="price">₹79,999</span>
+                <span class="old-price">₹89,999</span>
             </div>
-            <div class="offer">20% OFF</div>
-            <button class="btn">Add to Cart</button>
+            <div class="offer">10% OFF</div>
+            <button class="btn">Buy Now</button>
         </div>
 
         <div class="card">
-            <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=500&auto=format&fit=crop">
-            <h3>Headphones</h3>
+            <img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?q=80&w=500&auto=format&fit=crop">
+            <h3>OnePlus 12</h3>
             <div>
-                <span class="price">₹1,299</span>
-                <span class="old-price">₹2,499</span>
+                <span class="price">₹59,999</span>
+                <span class="old-price">₹69,999</span>
             </div>
-            <div class="offer">48% OFF</div>
-            <button class="btn">Add to Cart</button>
+            <div class="offer">Best Seller</div>
+            <button class="btn">Buy Now</button>
         </div>
 
         <div class="card">
-            <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?q=80&w=500&auto=format&fit=crop">
-            <h3>Smart Watch</h3>
+            <img src="https://images.unsplash.com/photo-1567581935884-3349723552ca?q=80&w=500&auto=format&fit=crop">
+            <h3>Vivo V40</h3>
             <div>
-                <span class="price">₹1,999</span>
-                <span class="old-price">₹3,999</span>
+                <span class="price">₹34,999</span>
+                <span class="old-price">₹39,999</span>
             </div>
-            <div class="offer">50% OFF</div>
-            <button class="btn">Add to Cart</button>
+            <div class="offer">Hot Deal</div>
+            <button class="btn">Buy Now</button>
         </div>
 
     </div>
+
 </div>
 
-<!-- Footer -->
+<!-- FOOTER -->
 <div class="footer">
+
     <div class="footer-grid">
 
         <div>
-            <h4>ABOUT</h4>
+            <h3>ABOUT</h3>
             <p>Contact Us</p>
             <p>About Us</p>
             <p>Careers</p>
         </div>
 
         <div>
-            <h4>HELP</h4>
+            <h3>HELP</h3>
             <p>Payments</p>
             <p>Shipping</p>
-            <p>Cancellation</p>
+            <p>Returns</p>
         </div>
 
         <div>
-            <h4>POLICY</h4>
-            <p>Return Policy</p>
-            <p>Terms Of Use</p>
-            <p>Security</p>
-        </div>
-
-        <div>
-            <h4>SOCIAL</h4>
-            <p>Facebook</p>
+            <h3>SOCIAL</h3>
             <p>Instagram</p>
+            <p>Facebook</p>
             <p>YouTube</p>
         </div>
 
     </div>
+
 </div>
+
+<script>
+
+function openMobiles(){
+    document.getElementById("homePage").style.display="none";
+    document.getElementById("mobilePage").style.display="block";
+    window.scrollTo(0,0);
+}
+
+function goBack(){
+    document.getElementById("homePage").style.display="block";
+    document.getElementById("mobilePage").style.display="none";
+    window.scrollTo(0,0);
+}
+
+</script>
 
 </body>
 </html>
